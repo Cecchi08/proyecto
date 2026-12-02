@@ -1,0 +1,54 @@
+/* ==========================================================================
+   Tokens de diseño y colores por componente
+   ========================================================================== */
+
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f6;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --muted: #94a3b8;
+
+  --primary: #2f54d8;
+  --primary-600: #2545b8;
+  --primary-soft: #eef2ff;
+
+  --side-bg: #0f1a2b;
+  --side-bg-2: #16243a;
+  --side-text: #c7d2e1;
+  --side-muted: #7d8ba1;
+
+  --ok: #15803d;      --ok-soft: #dcfce7;
+  --fail: #dc2626;    --fail-soft: #fee2e2;
+  --warn: #b45309;    --warn-soft: #fef3c7;
+  --info: #2f54d8;    --info-soft: #e0e7ff;
+
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 6px 20px rgba(15, 23, 42, .05);
+  --shadow-lg: 0 10px 40px rgba(15, 23, 42, .12);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  --mono: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+}
+
+/* Colores por componente: --c (principal) y --cs (suave) */
+.c-cliente   { --c: #0284c7; --cs: #e0f2fe; }
+.c-whatsapp  { --c: #16a34a; --cs: #dcfce7; }
+.c-n8n       { --c: #e0475e; --cs: #ffe4e8; }
+.c-ia        { --c: #7c3aed; --cs: #ede9fe; }
+.c-db        { --c: #b7791f; --cs: #fdf0d5; }
+.c-operador  { --c: #0d9488; --cs: #ccfbf1; }
+.c-control   { --c: #334155; --cs: #e2e8f0; }
+.c-success   { --c: #15803d; --cs: #dcfce7; }
+.c-warn      { --c: #c2410c; --cs: #ffedd5; }
+.c-slate     { --c: #64748b; --cs: #f1f5f9; }
+

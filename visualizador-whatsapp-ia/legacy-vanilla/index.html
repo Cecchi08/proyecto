@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automatización inteligente de atención al cliente · Visualizador</title>
+  <meta name="description" content="Presentación interactiva y simulador educativo de una automatización de atención por WhatsApp con IA. Datos ficticios, funciona sin Internet.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="mode-simple">
+  <div class="app" id="app">
+
+    <!-- ============ BARRA LATERAL ============ -->
+    <aside class="sidebar" id="sidebar" aria-label="Secciones">
+      <div class="brand">
+        <div class="brand-mark"><i data-icon="whatsapp" data-size="22"></i></div>
+        <div class="brand-text">
+          <strong>Atención con IA</strong>
+          <span>Visualizador del proyecto</span>
+        </div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="legend-title">Referencias</div>
+        <div class="legend-row"><span class="badge badge-confirmado">Confirmado</span></div>
+        <div class="legend-row"><span class="badge badge-propuesto">Propuesto</span></div>
+        <div class="legend-row"><span class="badge badge-pendiente">Pendiente de definir</span></div>
+        <p class="foot-note"><i data-icon="lock" data-size="14"></i> Datos 100 % ficticios · Funciona sin Internet</p>
+      </div>
+    </aside>
+
+    <!-- ============ ÁREA PRINCIPAL ============ -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="btnMenu" title="Mostrar u ocultar el menú" aria-label="Menú"><i data-icon="menu"></i></button>
+        <div class="topbar-title">
+          <span class="topbar-num" id="topNum">01</span>
+          <span class="topbar-name" id="topName">Visión general</span>
+        </div>
+        <div class="topbar-spacer"></div>
+        <div class="segmented" id="modeSwitch" role="group" aria-label="Nivel de explicación">
+          <button type="button" data-mode="simple" class="active" title="Explicaciones cortas y accesibles">Modo simple</button>
+          <button type="button" data-mode="tech" title="Muestra además qué sucede internamente">Detalle técnico</button>
+        </div>
+        <div class="pres-controls">
+          <button class="icon-btn" id="btnPrevSection" title="Sección anterior (←)" aria-label="Sección anterior"><i data-icon="prev"></i></button>
+          <span class="section-counter" id="sectionCounter">1 / 8</span>
+          <button class="icon-btn" id="btnNextSection" title="Sección siguiente (→)" aria-label="Sección siguiente"><i data-icon="next"></i></button>
+          <button class="icon-btn" id="btnFullscreen" title="Pantalla completa (F)" aria-label="Pantalla completa"><i data-icon="fullscreen"></i></button>
+        </div>
+      </header>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+      <main class="content" id="content">
+
+        <!-- ===================== 1. INICIO ===================== -->
+        <section class="section" id="inicio" aria-labelledby="t-inicio">
+          <div class="hero">
+            <div class="hero-text">
+              <span class="eyebrow"><i data-icon="info" data-size="14"></i> Prototipo explicativo · Conversaciones y datos ficticios</span>
+              <h1 id="t-inicio">Automatización inteligente de atención al cliente</h1>
+              <p class="lead">Un sistema que recibe consultas por WhatsApp, interpreta las necesidades de los clientes, responde automáticamente cuando es seguro hacerlo y deriva los casos necesarios a un operador.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="flujo"><i data-icon="play"></i> Comenzar recorrido</button>
+                <button class="btn btn-ghost" data-goto="simulador"><i data-icon="chat"></i> Ir al simulador</button>
+              </div>
+            </div>
+            <div class="hero-compare">
+              <div class="compare-col">
+                <div class="compare-head"><i data-icon="users"></i> Hoy</div>
+                <ul>
+                  <li>WhatsApp Business es uno de los principales canales.</li>
+                  <li>Más de 1000 clientes.</li>
+                  <li>Gran parte de las consultas se responden a mano.</li>
+                </ul>
+              </div>
+              <div class="compare-arrow"><i data-icon="arrowRight" data-size="22"></i></div>
+              <div class="compare-col compare-goal">
+                <div class="compare-head"><i data-icon="target"></i> Lo que se busca</div>
+                <ul>
+                  <li>Resolver solas las consultas rutinarias.</li>
+                  <li>Reducir la carga del equipo.</li>
+                  <li>Que las personas atiendan lo complejo y delicado.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-head">
+              <h2>Los protagonistas del sistema</h2>
+              <p>Hacé clic en cada componente para ver qué papel cumple. Los puntos en movimiento representan mensajes.</p>
+            </div>
+            <div class="overview-grid">
+              <div class="card diagram-card">
+                <svg id="overviewSvg" class="diagram" viewBox="0 0 1000 360" role="img" aria-label="Diagrama de componentes"></svg>
+              </div>
+              <div class="card component-detail" id="componentDetail" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="principles">
+              <div class="principle">
+                <div class="principle-ico c-success"><i data-icon="checkCircle" data-size="22"></i></div>
+                <h3>Responde solo lo seguro</h3>
+                <p>Contesta automáticamente únicamente cuando la consulta es simple y tiene información aprobada.</p>
+              </div>
+              <div class="principle">
+                <div class="principle-ico c-operador"><i data-icon="headset" data-size="22"></i></div>
+                <h3>Deriva cuando hace falta</h3>
+                <p>Ante dudas, reclamos o temas delicados, pasa el caso a una persona con un resumen.</p>
+              </div>
+              <div class="principle">
+                <div class="principle-ico c-db"><i data-icon="clipboard" data-size="22"></i></div>
+                <h3>Registra todo</h3>
+                <p>Cada conversación queda registrada para poder revisarla y mejorar el servicio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-info">
+            <i data-icon="info" data-size="20"></i>
+            <div>
+              <strong>Cómo usar esta presentación.</strong>
+              Avanzá con las flechas de la barra superior o con las teclas ← →. Activá <em>Detalle técnico</em> para ver qué sucede internamente.
+              Las etiquetas <span class="badge badge-confirmado">Confirmado</span> <span class="badge badge-propuesto">Propuesto</span> <span class="badge badge-pendiente">Pendiente de definir</span> indican el grado de definición de cada parte.
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 2. FLUJO ===================== -->
+        <section class="section" id="flujo" aria-labelledby="t-flujo">
+          <header class="section-head">
+            <span class="kicker">Sección 2</span>
+            <h2 id="t-flujo">Flujo general de información</h2>
+            <p>Seguí el recorrido de un mensaje desde que el cliente lo escribe hasta que recibe una respuesta. Hacé clic en cualquier paso o usá los controles.</p>
+          </header>
+
+          <div class="toolbar">
+            <div class="btn-group">
+              <button class="btn btn-icon" id="flowPrev" title="Paso anterior"><i data-icon="stepBack"></i><span>Anterior</span></button>
+              <button class="btn btn-primary" id="flowPlay" title="Reproducir / pausar el recorrido"><i data-icon="play"></i><span>Reproducir</span></button>
+              <button class="btn btn-icon" id="flowNext" title="Paso siguiente"><span>Siguiente</span><i data-icon="stepFwd"></i></button>
+              <button class="btn btn-ghost" id="flowReset" title="Volver al comienzo"><i data-icon="restart"></i><span>Reiniciar</span></button>
+            </div>
+            <div class="toolbar-group">
+              <span class="toolbar-label">Camino a mostrar:</span>
+              <div class="segmented segmented-sm" id="flowBranch">
+                <button type="button" data-branch="auto" class="active"><i data-icon="checkCircle" data-size="15"></i> Respuesta automática</button>
+                <button type="button" data-branch="human"><i data-icon="headset" data-size="15"></i> Derivación a operador</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-progress" id="flowProgress"></div>
+
+          <div class="card diagram-card">
+            <svg id="flowSvg" class="diagram" viewBox="0 0 1200 580" role="img" aria-label="Diagrama del flujo de información"></svg>
+          </div>
+
+          <div class="card flow-detail" id="flowDetail" aria-live="polite"></div>
+        </section>
+
+        <!-- ===================== 3. SIMULADOR ===================== -->
+        <section class="section" id="simulador" aria-labelledby="t-sim">
+          <header class="section-head">
+            <span class="kicker">Sección 3</span>
+            <h2 id="t-sim">Simulador de conversaciones</h2>
+            <p>Elegí una situación y observá, paso a paso, qué hace el sistema por dentro. Todas las conversaciones son de ejemplo.</p>
+          </header>
+
+          <div class="scenario-picker" id="scenarioPicker"></div>
+
+          <div class="toolbar">
+            <div class="btn-group">
+              <button class="btn btn-icon" id="simPrev" title="Paso anterior"><i data-icon="stepBack"></i><span>Anterior</span></button>
+              <button class="btn btn-primary" id="simPlay" title="Reproducir / pausar"><i data-icon="play"></i><span>Reproducir</span></button>
+              <button class="btn btn-icon" id="simNext" title="Paso siguiente"><span>Siguiente paso</span><i data-icon="stepFwd"></i></button>
+              <button class="btn btn-ghost" id="simReset" title="Reiniciar el escenario"><i data-icon="restart"></i><span>Reiniciar</span></button>
+            </div>
+            <div class="toolbar-group">
+              <span class="toolbar-label">Velocidad:</span>
+              <div class="segmented segmented-sm" id="simSpeed">
+                <button type="button" data-speed="1.5">Lenta</button>
+                <button type="button" data-speed="1" class="active">Normal</button>
+                <button type="button" data-speed="0.6">Rápida</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-layout">
+            <!-- Teléfono -->
+            <div class="phone" aria-label="Conversación simulada">
+              <div class="phone-head">
+                <div class="phone-avatar"><i data-icon="whatsapp" data-size="18"></i></div>
+                <div>
+                  <strong>Empresa de Internet (demo)</strong>
+                  <span id="phoneStatus">Asistente virtual</span>
+                </div>
+              </div>
+              <div class="phone-body" id="chatBody" aria-live="polite"></div>
+              <div class="phone-input">
+                <span>Simulación · los mensajes son de ejemplo</span>
+                <i data-icon="send" data-size="16"></i>
+              </div>
+            </div>
+
+            <!-- Recorrido interno -->
+            <div class="card sim-pipeline">
+              <div class="card-title"><i data-icon="workflow"></i> Recorrido dentro del sistema</div>
+              <div class="pipeline" id="simPipeline"></div>
+            </div>
+
+            <!-- Panel de explicación -->
+            <div class="card sim-panel">
+              <div class="sim-status">
+                <div>
+                  <div class="mini-label">Estado de la conversación</div>
+                  <div class="state-pill" id="simState">—</div>
+                </div>
+                <div class="sim-stepcount">
+                  <div class="mini-label">Progreso</div>
+                  <div id="simStepCount">Paso 0 de 0</div>
+                </div>
+              </div>
+              <div class="bar"><div class="bar-fill" id="simBar"></div></div>
+              <div class="sim-explain" id="simExplain"></div>
+              <div class="sim-log">
+                <div class="mini-label">Bitácora de pasos</div>
+                <ol id="simLog"></ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 4. ESTADOS ===================== -->
+        <section class="section" id="estados" aria-labelledby="t-est">
+          <header class="section-head">
+            <span class="kicker">Sección 4</span>
+            <h2 id="t-est">Estados de cada conversación</h2>
+            <p>Cada conversación pasa por etapas. El sistema siempre sabe en cuál está y a cuáles puede pasar. Hacé clic en un estado para ver sus caminos.</p>
+          </header>
+
+          <div class="callout callout-warn">
+            <i data-icon="info" data-size="20"></i>
+            <div><strong>Importante:</strong> estos son estados de la <em>conversación</em>, no del cliente. Un mismo cliente puede tener hoy una conversación «Resuelta» y mañana una nueva «Recibida». No describen la situación de su cuenta ni de su servicio.</div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-label">Ver un recorrido:</span>
+              <div class="chip-row" id="statePaths"></div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-ghost" id="stateStop" title="Detener y limpiar"><i data-icon="restart"></i><span>Limpiar</span></button>
+            </div>
+          </div>
+
+          <div class="states-layout">
+            <div class="card diagram-card">
+              <svg id="statesSvg" class="diagram" viewBox="0 0 1200 540" role="img" aria-label="Diagrama de estados"></svg>
+            </div>
+            <div class="card state-detail" id="stateDetail" aria-live="polite"></div>
+          </div>
+
+          <div class="block">
+            <div class="block-head"><h2>Situaciones especiales</h2></div>
+            <div class="special-grid" id="stateSpecial"></div>
+          </div>
+        </section>
+
+        <!-- ===================== 5. SEGURIDAD ===================== -->
+        <section class="section" id="seguridad" aria-labelledby="t-seg">
+          <header class="section-head">
+            <span class="kicker">Sección 5</span>
+            <h2 id="t-seg">Seguridad y control de la inteligencia artificial</h2>
+            <p>La IA trabaja dentro de límites claros. Ninguna respuesta se envía sin pasar antes por una revisión automática.</p>
+          </header>
+
+          <div class="rules-grid">
+            <div class="card rules-card rules-can">
+              <div class="rules-head"><i data-icon="checkCircle" data-size="22"></i><h3>Lo que la IA puede hacer</h3></div>
+              <ul id="canList" class="rules-list"></ul>
+            </div>
+            <div class="card rules-card rules-cannot">
+              <div class="rules-head"><i data-icon="xCircle" data-size="22"></i><h3>Lo que la IA no debe hacer</h3></div>
+              <ul id="cannotList" class="rules-list"></ul>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-head">
+              <h2>Cómo se revisa cada respuesta</h2>
+              <p>Elegí una respuesta que la IA podría proponer y mirá cómo pasa por los controles.</p>
+            </div>
+            <div class="validator">
+              <div class="card validator-col">
+                <div class="card-title"><i data-icon="sparkle"></i> 1. Respuesta propuesta por la IA</div>
+                <div class="test-list" id="testList"></div>
+              </div>
+              <div class="card validator-col">
+                <div class="card-title"><i data-icon="shieldCheck"></i> 2. Controles de seguridad</div>
+                <div class="check-list" id="checkList"></div>
+              </div>
+              <div class="card validator-col">
+                <div class="card-title"><i data-icon="branch"></i> 3. Resultado</div>
+                <div class="verdict" id="verdict"></div>
+              </div>
+            </div>
+            <div class="tech-block">
+              <div class="tech-title"><i data-icon="code" data-size="16"></i> Detalle técnico</div>
+              <p>Se propone combinar controles deterministas (reglas escritas, listas de frases prohibidas, detección de datos personales y de promesas) con la salida estructurada del modelo (intención, confianza, necesidad de derivación). Si la confianza está por debajo de un umbral definido o alguna regla falla, la respuesta no se envía y la conversación se deriva. Las reglas concretas se definirán en la etapa de diseño.</p>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-head">
+              <h2>El operador puede tomar el control</h2>
+              <p>Cuando una persona interviene, el sistema se hace a un lado. Probalo: activá el control humano y enviá un mensaje de prueba.</p>
+            </div>
+            <div class="takeover">
+              <div class="card takeover-controls">
+                <div class="takeover-switch">
+                  <div>
+                    <div class="mini-label">¿Quién atiende la conversación?</div>
+                    <strong id="takeoverWho">El asistente automático</strong>
+                  </div>
+                  <button class="switch" id="takeoverSwitch" role="switch" aria-checked="false" aria-label="Operador toma el control"><span></span></button>
+                </div>
+                <p class="takeover-hint" id="takeoverHint">La IA responde las consultas simples y deriva el resto.</p>
+                <div class="btn-group">
+                  <button class="btn btn-primary" id="takeoverSend"><i data-icon="send"></i><span>Simular mensaje del cliente</span></button>
+                  <button class="btn btn-ghost" id="takeoverReset"><i data-icon="restart"></i><span>Reiniciar</span></button>
+                </div>
+              </div>
+              <div class="card takeover-chat">
+                <div class="takeover-banner" id="takeoverBanner"><i data-icon="sparkle" data-size="16"></i> Automatización activa</div>
+                <div class="mini-chat" id="takeoverChat"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 6. ETAPAS ===================== -->
+        <section class="section" id="etapas" aria-labelledby="t-eta">
+          <header class="section-head">
+            <span class="kicker">Sección 6</span>
+            <h2 id="t-eta">Etapas previstas del proyecto</h2>
+            <p>El camino propuesto para construir la solución de forma ordenada y segura. Hacé clic en cada etapa.</p>
+          </header>
+          <div class="callout callout-info">
+            <i data-icon="clock" data-size="20"></i>
+            <div>Las duraciones y fechas no se muestran porque todavía no están definidas: dependen del resultado del relevamiento.</div>
+          </div>
+          <div class="timeline" id="timeline"></div>
+          <div class="card stage-detail" id="stageDetail" aria-live="polite"></div>
+        </section>
+
+        <!-- ===================== 7. GLOSARIO ===================== -->
+        <section class="section" id="glosario" aria-labelledby="t-glo">
+          <header class="section-head">
+            <span class="kicker">Sección 7</span>
+            <h2 id="t-glo">Glosario para personas no técnicas</h2>
+            <p>Las palabras técnicas del proyecto, explicadas con ejemplos de la vida cotidiana. Hacé clic en una tarjeta para ver más.</p>
+          </header>
+          <div class="search-box">
+            <i data-icon="search" data-size="18"></i>
+            <input type="search" id="glossarySearch" placeholder="Buscar un término (por ejemplo: webhook)" aria-label="Buscar en el glosario">
+          </div>
+          <div class="glossary" id="glossary"></div>
+          <p class="empty-msg" id="glossaryEmpty" hidden>No se encontraron términos con esa búsqueda.</p>
+        </section>
+
+        <!-- ===================== 8. PENDIENTES ===================== -->
+        <section class="section" id="pendientes" aria-labelledby="t-pen">
+          <header class="section-head">
+            <span class="kicker">Sección 8</span>
+            <h2 id="t-pen">Pendientes y decisiones por definir</h2>
+            <p>Qué está confirmado, qué es una propuesta y qué falta decidir. Nada de lo propuesto está implementado todavía.</p>
+          </header>
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-label">Mostrar:</span>
+              <div class="chip-row" id="decisionFilter">
+                <button type="button" class="chip active" data-filter="all">Todo</button>
+                <button type="button" class="chip" data-filter="confirmado"><span class="dot dot-confirmado"></span>Confirmado</button>
+                <button type="button" class="chip" data-filter="propuesto"><span class="dot dot-propuesto"></span>Propuesto</button>
+                <button type="button" class="chip" data-filter="pendiente"><span class="dot dot-pendiente"></span>Pendiente</button>
+              </div>
+            </div>
+          </div>
+          <div class="decision-summary" id="decisionSummary"></div>
+          <div class="decision-board" id="decisionBoard"></div>
+          <div class="callout callout-success">
+            <i data-icon="flag" data-size="20"></i>
+            <div><strong>Próximo paso sugerido:</strong> la etapa de relevamiento permitirá convertir los elementos pendientes en decisiones confirmadas.</div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts locales (sin dependencias externas). El orden importa. -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/overview.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/states.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
